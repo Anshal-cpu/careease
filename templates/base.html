@@ -1,11 +1,46 @@
+{% load static %}
 <!DOCTYPE html>
 <html lang="en">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>{%block title%}{% endblock %}</title>
+    <title>{% block title %}CareEase{% endblock %}</title>
 </head>
 <body>
-    <h1>{%block content%}{%endblock%}</h1>
+
+<header>
+    <div>
+        <img src="{% static 'images/try.png' %}" alt="CareEase Logo" width="40" height="40">
+        <span>CareEase</span>
+    </div>
+
+    {% block header_actions %}{% endblock %}
+</header><hr>
+
+    <main>
+        {% block content %}{% endblock %}
+    </main>
+    <hr>
+    <footer>
+        <p>&copy; 2026 CareEase. All rights reserved.</p>
+
+        <div>
+            <a href="{% url 'about' %}">About</a>
+            <a href="{% url 'contact' %}">Contact</a>
+        </div>
+
+        <div>
+        <a href="#" aria-label="Facebook">
+        <img src="{% static 'images/face.jpg' %}" alt="Facebook" width="24" height="24">
+        </a>
+        <a href="#" aria-label="Instagram">
+        <img src="{% static 'images/insta.jpg' %}" alt="Instagram" width="24" height="24">
+        </a>
+        <a href="#" aria-label="X">
+        <img src="{% static 'images/t.jpg' %}" alt="X" width="24" height="24">
+        </a>
+    </div>
+    </footer>
+
 </body>
 </html>

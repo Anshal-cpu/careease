@@ -1,15 +1,24 @@
-<!DOCTYPE html>
-<html lang="en">
-<head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Home</title>
-</head>
-<body>
-<ui>
-    <a href="{% url 'login' %}"><h2 style= "text-align: right">login<h2></a>
-    <a href="{% url 'contact' %}">contact</a>
-    <a href="{% url 'about' %}">about</a>
-</ui>
-</body>
-</html>
+{% extends 'base.html' %}
+{% load static %}
+
+{% block title %}CareEase-Home{% endblock %}
+
+{% block header_actions %}
+    <div>
+        <a href="{% url 'login' %}">Login</a>
+    </div>
+{% endblock %}
+
+{% block content %}
+    <section>
+        <h1>Welcome to CareEase</h1>
+        <p>Compassionate care, easy appointment booking, and trusted doctors—all in one place.</p>
+        <a href="/booking/">Book an Appointment</a>
+    </section>
+
+    <section>
+        <img src="{% static 'images/1.jpg' %}" alt="1" width="250">
+        <img src="{% static 'images/2.jpg' %}" alt="2" width="250">
+        <img src="{% static 'images/3.jpg' %}" alt="3" width="250">
+    </section>
+{% endblock %}
