@@ -31,3 +31,30 @@ def contact(request):
 
 def register(request):
     return render(request, 'register.html')
+
+def doctorview(request):
+    return render(request, 'doctorview.html')
+
+def patient_profile(request):
+    return render(request, 'patient_profile.html')
+
+def chatbot(request):
+    return render(request, 'chatbot.html')
+
+def doctor_patient(request):
+    return render(request, 'doctor_patient.html')
+
+def doctor_leave(request):
+    return render(request, 'doctor_leave.html')
+
+def doctor_profile(request):
+    return render(request, 'doctor_profile.html')
+
+def patientview(request):
+    return render(request, 'patientview.html')
+
+def livetoken_manage(request):
+    return render(request, 'livetoken_manage.html')
+
+def schedule(request):
+    return render(request, 'schedule.html')

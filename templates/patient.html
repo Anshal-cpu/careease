@@ -1,11 +1,32 @@
-<!DOCTYPE html>
-<html lang="en">
-<head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Patient</title>
-</head>
-<body>
-    <h1>Patient Page</h1>
-</body>
-</html>
+{% extends 'base.html' %}
+
+{% block title %}Patient Page{% endblock %}
+
+{% block header_actions %}
+    <div>
+        <a href="{% url 'doctorview' %}">Doctors</a>
+        <a href="{% url 'department' %}">Departments</a>
+        <a href="{% url 'patient_profile' %}">Profile</a>
+    </div>
+{% endblock %}
+
+{% block content %}
+    <section>
+        <h1>Patient Dashboard</h1>
+        <p>Welcome to CareEase! Manage your appointments,view doctors and check your departments all in one place.</p>
+        <p>Need to see a doctor? Schedule your visit in just a few clicks.</p>
+        <a href="{% url 'booking' %}">
+            <button type="button">Book an Appointment</button>
+        </a>
+    </section>
+
+        <section>
+        <h2>Not Sure Which Doctor to Consult?</h2>
+        <p>Confused about symptoms, departments, or appointment details? Chat with our CareEase AI Assistant for instant guidance.</p>
+
+        <a href="{% url 'chatbot' %}">
+            <button type="button">Chat</button>
+        </a>
+    </section>
+
+{% endblock %}

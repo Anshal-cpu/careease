@@ -13,11 +13,23 @@
     <section>
         <h1>Welcome to CareEase</h1>
         <p>Compassionate care, easy appointment booking, and trusted doctors—all in one place.</p>
-        <a href="/booking/">Book an Appointment</a>
+        <a href="/login/">Book an Appointment</a>
     </section>
 
+
+
+
+<br><br><br>    
+<a href="{% url 'patient' %}">Patient Dashboard</a>
+<a href="{% url 'doctor' %}">Doctor Dashboard</a>
+<a href="{% url 'staff' %}">Staff Dashboard</a>
+
+
+
+
+
     <section>
-        <img src="{% static 'images/1.jpg' %}" alt="1" width="250">
+        <img src="{% static 'images/1.jpg' %}" alt="1" width="250">         
         <img src="{% static 'images/2.jpg' %}" alt="2" width="250">
         <img src="{% static 'images/3.jpg' %}" alt="3" width="250">
     </section>

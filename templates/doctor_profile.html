@@ -1,0 +1,22 @@
+{% extends 'base.html' %}
+
+{% block title %}Doctor Profile{% endblock %}
+
+{% block header_actions %}
+    <div>
+        <a href="{% url 'doctor' %}">Back to Dashboard</a>
+        <a href="{% url 'login' %}">Logout</a>
+    </div>
+{% endblock %}
+
+{% block content %}
+    <section>
+        <h1>Doctor Profile</h1>
+        <p><strong>Full Name:</strong></p>
+        <p><strong>Email:</strong></p>
+        <p><strong>Phone Number:</strong></p>
+        <p><strong>Department:</strong></p>
+        <p><strong>Qualification:</strong></p>
+        <p><strong>Shift:</strong></p>
+    </section>
+{% endblock %}

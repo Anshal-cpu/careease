@@ -1,9 +1,51 @@
-{%extends 'base.html' %}
+{% extends 'base.html' %}
 
-{%block title%}
-booking
+{% block title %}Booking{% endblock %}
+
+{% block header_actions %}
+    <div>
+        <a href="{% url 'patient' %}">Back to Dashboard</a>
+        <a href="{% url 'login' %}">Logout</a>
+    </div>
 {% endblock %}
 
-{%block content%}
-<h1>Booking Page<h1>
+{% block content %}
+    <section>
+        <h1>Book an Appointment</h1>
+        <p>Choose your department, doctor, date, and preferred time slot.</p>
+
+        <form>
+            <div>
+                <label for="department">Select Department:</label>
+                <select id="department" name="department" required>
+                    <option value="">Choose Department</option>
+                    <option value="cardiology">Cardiology</option>
+                    <option value="neurology">Neurology</option>
+                    <option value="orthopedics">Orthopedics</option>
+                    <option value="pediatrics">Pediatrics</option>
+                    <option value="general">General Medicine</option>
+                </select>
+            </div>
+
+            <div>
+                <label for="doctor">Available Doctors:</label>
+                <select id="doctor" name="doctor" required>
+                    <option value="">Choose_Doctor</option>
+                </select>
+            </div>
+
+            <div>
+             <!--for the date and time-->
+            </div>
+
+            <div>
+                <label for="reason">Symptoms/Notes:</label><br>
+                <textarea id="reason" name="reason" rows="3" cols="30"></textarea>
+            </div>
+
+            <div>
+                <button type="submit">Book Appointment</button>
+            </div>
+        </form>
+    </section>
 {% endblock %}

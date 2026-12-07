@@ -1,0 +1,57 @@
+{% extends 'base.html' %}
+{% block title %}Patient Profile{% endblock %}
+{% block header_actions %}
+    <div>
+        <a href="{% url 'patient' %}">Back to Dashboard</a>
+
+    </div>
+{% endblock %}
+
+{% block content %}
+    <section>
+        <h1>My Profile</h1>
+        <p><strong>Full Name:</strong></p>
+        <p><strong>Email:</strong></p>
+        <p><strong>Phone Number:</strong></p>
+        <p><strong>Username:</strong></p>
+    </section>
+    <hr>
+    <section>
+        <h2>Upcoming appointments</h2>
+        <table border="1">
+            <thead>
+                <tr>
+                    <th>Doctor</th>
+                    <th>Department</th>
+                    <th>Date</th>
+                    <th>Time</th>
+                </tr>
+            </thead>
+            <tbody>
+                <tr>
+                    <td colspan="5">No appointments done</td>
+                </tr>
+            </tbody>
+        </table>
+    </section>
+    <hr>
+    <section>
+        <h2>Previous appointments</h2>
+        <table border="1">
+            <thead>
+                <tr>
+                    <th>Doctor</th>
+                    <th>Department</th>
+                    <th>Date</th>
+                    <th>Time</th>
+                </tr>
+            </thead>
+            <tbody>
+                <tr>
+                    <td colspan="5">No previous appointments</td>
+                </tr>
+            </tbody>
+        </table>
+    </section>
+
+    {% endblock %}

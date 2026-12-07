@@ -1,0 +1,38 @@
+{% extends 'base.html' %}
+
+{% block title %}My Patients{% endblock %}
+
+{% block header_actions %}
+    <div>
+        
+        <a href="{% url 'doctor' %}">Back to Dashboard</a>
+        <a href="{% url 'login' %}">Logout</a>
+    </div>
+{% endblock %}
+
+{% block content %}
+    <section>
+        <h1>My Patients</h1>
+        <p>Search and view details or history of patients</p>
+        <div>
+            <form method="get">
+            <input type="search" name="q" placeholder="Name">
+            <button type="submit">Search</button>
+            </form>
+        </div>   
+        <table border="1">
+            <thead>
+                <tr>
+                    <th>Patient Name</th>
+                    <th>Phone</th>
+                    <th>History</th>
+                </tr>
+            </thead>
+            <tbody>
+                <tr>
+                    <td colspan="4">No patients found</td>
+                </tr>
+            </tbody>
+        </table>
+    </section>
+{% endblock %}

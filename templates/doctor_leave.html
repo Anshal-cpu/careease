@@ -1,0 +1,61 @@
+{% extends 'base.html' %}
+
+{% block title %}Leave and Shift{% endblock %}
+
+{% block header_actions %}
+    <div>
+        <a href="{% url 'doctor' %}">Back to Dashboard</a>
+        <a href="{% url 'login' %}">Logout</a>
+    </div>
+{% endblock %}
+
+{% block content %}
+    <section>
+        <h1>Apply for Leave/change Shift</h1>
+        <p>Submit a leave request or request a shift change.</p>
+
+        <form>
+            <div>
+                <label for="request_type">Request Type:</label>
+                <select id="request_type" name="request_type" required>
+                    <option value="">Select Type</option>
+                    <option value="leave">Apply for Leave</option>
+                    <option value="shift_change">Change Shift</option>
+                </select>
+            </div>
+
+            <div>
+                <label for="from_date">From Date:</label>
+                <input type="date" id="from_date" name="from_date" required>
+            </div>
+
+            <div>
+                <label for="to_date">To Date:</label>
+                <input type="date" id="to_date" name="to_date" required>
+            </div>
+
+            <div>
+                <label for="shift">Preferred Shift:</label>
+                <select id="shift" name="shift">
+                    <option value="">Select Shift</option>
+                    <option value="morning">morning</option>
+                    <option value="afternoon">afternoon</option>
+                    <option value="evening">evening</option>
+                </select>
+            </div>
+
+            <div>
+                <label for="reason">Reason:</label><br>
+                <textarea id="reason" name="reason" rows="3" cols="30" required></textarea>
+            </div>
+
+            <div>
+                <button type="submit">Submit Request</button>
+            </div>
+        </form>
+    </section>
+
+
+
+   
+{% endblock %}

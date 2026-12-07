@@ -1,11 +1,54 @@
-<!DOCTYPE html>
-<html lang="en">
-<head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Doctor</title>
-</head>
-<body>
-    <h1>Doctor Page</h1>
-</body>
-</html>
+{% extends 'base.html' %}
+
+{% block title %}Doctor Dashboard{% endblock %}
+
+{% block header_actions %}
+    <div>
+        <a href="{% url 'doctor_patient' %}">My Patients</a>
+        <a href="{% url 'doctor_leave' %}">Apply for Leave/Shift change</a>
+        <a href="{% url 'doctor_profile' %}">Profile</a>
+        <a href="{% url 'login' %}">Logout</a>
+    </div>
+{% endblock %}
+
+{% block content %}
+    <section>
+        <h1>Doctor Dashboard</h1>
+        <p>Manage live queue,view the booked patients and check the patient history.</p>
+    </section>
+
+    <hr>
+
+    <section>
+        <h2>Live Queue Status</h2>
+        <p><strong>Current token:</strong></p>
+        <p><strong>Current patient:</strong></p>
+        <p><strong>Patients remaining:</strong></p>
+
+        <div>
+            <button type="button">Call next token</button>
+            <button type="button">Mark completed</button>
+        </div>
+    </section>
+
+    <hr>
+
+    <section>
+        <h2>Patients Booked For Today</h2>
+        <table border="1">
+            <thead>
+                <tr>
+                    <th>Token No.</th>
+                    <th>Patient Name</th>
+                    <th>Symptoms</th>
+                    <th>Status</th>
+                </tr>
+            </thead>
+            <tbody>
+                <tr>
+                    <td colspan="6">No patients booked</td>
+                </tr>
+            </tbody>
+        </table>
+    </section>
+{% endblock %}

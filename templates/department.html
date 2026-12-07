@@ -1,11 +1,39 @@
-<!DOCTYPE html>
-<html lang="en">
-<head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Department</title>
-</head>
-<body>
-    <h1>Department Page</h1>
-</body>
-</html>
+{% extends 'base.html' %}
+
+{% block title %}Departments{% endblock %}
+
+{% block header_actions %}
+    <div>
+        <a href="{% url 'patient' %}">Back to Dashboard</a>
+    </div>
+{% endblock %}
+
+{% block content %}
+    <section>
+        <h1>Hospital Departments</h1>
+        <p>Select a department and then view its doctors.</p>
+
+        <ul>
+            <li>
+                <a href="{% url 'doctorview' %}?department=cardiology">Cardiology</a>
+                <p>Heart and cardiovascular care.</p>
+            </li>
+            <li>
+                <a href="{% url 'doctorview' %}?department=neurology">Neurology</a>
+                <p>Brain,spine and nervous system care.</p>
+            </li>
+            <li>
+                <a href="{% url 'doctorview' %}?department=orthopedics">Orthopedics</a>
+                <p>Bone,joint and muscle care.</p>
+            </li>
+            <li>
+                <a href="{% url 'doctorview' %}?department=pediatrics">Pediatrics</a>
+                <p>Medical care for infants and children.</p>
+            </li>
+            <li>
+                <a href="{% url 'doctorview' %}?department=general">General Medicine</a>
+                <p>Primary care and general health checkups.</p>
+            </li>
+        </ul>
+    </section>
+{% endblock %}
