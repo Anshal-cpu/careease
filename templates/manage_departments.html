@@ -1,0 +1,54 @@
+{% extends 'base.html' %}
+
+{% block title %}Manage Departments{% endblock %}
+
+{% block header_actions %}
+    <div>
+        <a href="{% url 'staff' %}">Back to Dashboard</a>
+        <a href="{% url 'login' %}">Logout</a>
+    </div>
+{% endblock %}
+
+{% block content %}
+    <section>
+        <h1>Add new department</h1>
+
+        <form>
+            <div>
+                <label for="name">Department name:</label>
+                <input type="text" id="name" name="name" required>
+            </div>
+
+
+            <div>
+                <label for="desc">About the deprtment</label>
+                <input type="text" id="desc" name="desc" required>
+            </div>
+        
+            <div>
+                <button type="submit">Add departmnet</button>
+            </div>
+        </form>
+    </section>
+
+    <hr>
+
+    <section>
+        <h2>Manage departments</h2>
+        <table border="1">
+            <thead>
+                <tr>
+                    <th>Department name</th>
+                    <th>About</th>
+                    <th>Remove</th>
+                </tr>
+            </thead>
+            <tbody>
+                <tr>
+                    <td colspan="4">No departments added</td>
+                </tr>
+
+            </tbody>
+        </table>
+    </section>
+{% endblock %}

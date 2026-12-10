@@ -1,0 +1,90 @@
+{% extends 'base.html' %}
+
+{% block title %}Manage Doctors{% endblock %}
+
+{% block header_actions %}
+    <div>
+        <a href="{% url 'staff' %}">Back to Dashboard</a>
+        <a href="{% url 'login' %}">Logout</a>
+    </div>
+{% endblock %}
+
+{% block content %}
+    <section>
+        <h1>Add new doctor</h1>
+
+        <form>
+            <div>
+                <label for="fullname">Full Name:</label>
+                <input type="text" id="fullname" name="fullname" required>
+            </div>
+
+            <div>
+                <label for="email">Email:</label>
+                <input type="email" id="email" name="email" required>
+            </div>
+
+            <div>
+                <label for="phone">Phone Number:</label>
+                <input type="tel" id="phone" name="phone" required>
+            </div>
+
+            <div>
+                <label for="username">Username:</label>
+                <input type="text" id="username" name="username" required>
+            </div>
+
+            <div>
+                <label for="password">Password:</label>
+                <input type="password" id="password" name="password" required>
+            </div>
+
+            <div>
+                <label for="department">Department:</label>
+                <select id="department" name="department" required>
+                    <option value="">select department</option>
+                    <option value="cardiology">Cardiology</option>
+                    <option value="neurology">Neurology</option>
+                    <option value="orthopedics">Orthopedics</option>
+                    <option value="general">General Medicine</option>
+                </select>
+            </div>
+
+            <div>
+                <label for="qualification">Qualification:</label>
+                <input type="text" id="qualification" name="qualification" required>
+            </div>
+
+            <div>
+                <label for="experience">Experience(years):</label>
+                <input type="number" id="experience" name="experience" required>
+            </div>
+
+            <div>
+                <button type="submit">Add Doctor</button>
+            </div>
+        </form>
+    </section>
+
+    <hr>
+
+    <section>
+        <h2>Manage Doctors</h2>
+        <table border="1">
+            <thead>
+                <tr>
+                    <th>Doctor Name</th>
+                    <th>Current department</th>
+                    <th>Change department</th>
+                    <th>Remove</th>
+                </tr>
+            </thead>
+            <tbody>
+                <tr>
+                    <td colspan="4">No doctors added</td>
+                </tr>
+
+            </tbody>
+        </table>
+    </section>
+{% endblock %}

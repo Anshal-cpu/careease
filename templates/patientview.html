@@ -1,0 +1,28 @@
+{% extends 'base.html' %}
+
+{% block title %}Patientview{% endblock %}
+
+{% block header_actions %}
+    <div>
+     
+
+        <a href="{% url 'staff' %}">Back to Dashboard</a>
+    </div>
+{% endblock %}
+{% block content %}
+    <section>
+        <h1>Patients</h1>
+        <div>
+           <form method="get">
+            <input type="search" name="q" placeholder="Search patient">
+
+            <select name="sort">
+                <option value="">Sort by</option>
+                <option value="name">A-Z</option>
+            </select>
+
+            <button type="submit">Search</button>
+            </form>
+        </div>
+    </section>
+{% endblock %}

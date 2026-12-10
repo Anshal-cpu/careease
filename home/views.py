@@ -58,3 +58,18 @@ def livetoken_manage(request):
 
 def schedule(request):
     return render(request, 'schedule.html')
+
+def manage_doctors(request):
+    return render(request, 'manage_doctors.html')
+
+def manage_departments(request):
+    return render(request, 'manage_departments.html')
+
+def profile_update_p(request):
+    return render(request, 'profile_update_p.html')
+
+def reset_pass(request):
+    return render(request, 'reset_pass.html')
+
+def profile_update_d(request):
+    return render(request, 'profile_update_d.html')

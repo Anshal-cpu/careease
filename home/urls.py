@@ -20,6 +20,11 @@ urlpatterns = [
     path('schedule/',views.schedule,name='schedule'),
     path('patientview/',views.patientview,name='patientview'),
     path('livetoken_manage/',views.livetoken_manage,name='livetoken_manage'),
-
+    path('manage_doctors/',views.manage_doctors,name='manage_doctors'),
+    path('manage_departments/',views.manage_departments,name='manage_departments'),
+    path('profile_update_p/',views.profile_update_p,name='profile_update_p'),
+    path('reset_pass/',views.reset_pass,name='reset_pass'),
+    path('profile_update_d/',views.profile_update_d,name='profile_update_d'),
+        
 ]
 

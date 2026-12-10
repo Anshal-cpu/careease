@@ -1,0 +1,39 @@
+{% extends 'base.html' %}
+
+{% block title %}Reset Password{% endblock %}
+
+{% block header_actions %}
+    <div>
+        <a href="{% url 'login' %}">Back to Login</a>
+    </div>
+{% endblock %}
+
+{% block content %}
+    <section>
+        <h1>Reset Password</h1>
+        
+        <form>
+            <div>
+                <label for="email">Email / Username:</label>
+                <input type="text" id="email" name="email" required>
+            </div>
+
+            <div>
+                <label for="new_password">New Password:</label>
+                <input type="password" id="new_password" name="new_password" required>
+            </div>
+
+            <div>
+                <label for="confirm_password">Confirm New Password:</label>
+                <input type="password" id="confirm_password" name="confirm_password" required>
+            </div>
+
+            <div>
+                <button type="submit">Reset Password</button>
+                <a href="{% url 'profile_update_d' %}">
+                    <button type="button">Cancel</button>
+                </a>
+            </div>
+        </form>
+    </section>
+{% endblock %}

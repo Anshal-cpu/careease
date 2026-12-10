@@ -14,40 +14,114 @@
 
 {% block content %}
     <section>
-        <h1>Doctor Dashboard</h1>
-        <p>Manage live queue,view the booked patients and check the patient history.</p>
+        <h1>Staff Dashboard</h1>
+        <p>Manage hospital schedules,appointments,live tokens and administrative tasks.</p>
     </section>
 
     <hr>
 
+    <!--common section-->
     <section>
-        <h2>Live Queue Status</h2>
-        <p><strong>Current Token Serving:</strong></p>
-        <p><strong>Current Patient:</strong></p>
-        <p><strong>Patients Remaining:</strong></p>
+        <h2>Appointments for today</h2>
+
+        <table border="1">
+            <thead>
+                <tr>
+                    <th>Token no.</th>
+                    <th>Name</th>
+                    <th>Doctor</th>
+                    <th>Department</th>
+                    <th>Time</th>
+                    <th>Status</th>
+                </tr>
+            </thead>
+            <tbody>
+                <tr>
+                    <td colspan="6">No appointments for today.</td>
+                </tr>
+            </tbody>
+        </table>
+    </section>
+    
+    <hr>
+
+    <section>
+        <h2>Send a request to access admin privileges</h2>
+        <div>
+            <label for="reason">Reason:</label><br>
+            <textarea id="reason" name="reason" rows="3" cols="30" required></textarea>
+        </div>
 
         <div>
-            <button type="button">Call Next Token</button>
-            <button type="button">Mark Completed</button>
+            <button type="submit">Submit Request</button>
+        </div>
+    </section>
+<!--admin section-->
+
+    <section>
+        <h2>Admin:Doctors and departments</h2>
+        <div>
+            <a href="{% url 'manage_doctors'%}"><button type="button">Add New Doctor</button></a>
+            <a href="{% url 'manage_departments' %}"><button type="button">Manage Departments</button></a>
         </div>
     </section>
 
     <hr>
 
     <section>
-        <h2>Patients Booked For Today</h2>
+        <h2>Admin:Upload hospital policy and guidelines</h2>
+        <form enctype="multipart/form-data">
+            <div>
+                <label for="policytitle">Policy title:</label>
+                <input type="text" id="policytitle" name="policytitle" required>
+            </div>
+
+            <div>
+                <label for="policypdf">select a pdf:</label>
+                <input type="file" id="policypdf" name="policypdf"  required>
+            </div>
+
+            <div>
+                <button type="submit">Upload</button>
+            </div>
+        </form>
+    </section>
+
+    <hr>
+
+    <section>
+        <h2>Admin:Access requests</h2>
         <table border="1">
             <thead>
                 <tr>
-                    <th>Token No.</th>
-                    <th>Patient Name</th>
-                    <th>Symptoms</th>
+                    <th>Staff Name</th>
+                    <th>Reason</th>
                     <th>Status</th>
                 </tr>
             </thead>
             <tbody>
                 <tr>
-                    <td colspan="6">No patients booked</td>
+                    <td colspan="4">No pending requests</td>
+                </tr>
+            </tbody>
+        </table>
+    </section>
+
+    <hr>
+    <section>
+        <h2>Admin:leave and shift change requests</h2>
+        <table border="1">
+            <thead>
+                <tr>
+                    <th>Doctor name</th>
+                    <th>Request type</th>
+                    <th>Dates/shift</th>
+                    <th>Reason</th>
+                </tr>
+            </thead>
+            <tbody>
+                <tr>
+                    <td colspan="5">No pending requests</td>
                 </tr>
             </tbody>
         </table>

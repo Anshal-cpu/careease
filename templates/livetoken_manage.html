@@ -1,0 +1,42 @@
+{% extends 'base.html' %}
+
+{% block title %}Live Token{% endblock %}
+
+{% block header_actions %}
+    <div>
+        <a href="{% url 'staff' %}">Back to Dashboard</a>
+        <a href="{% url 'login' %}">Logout</a>
+    </div>
+{% endblock %}
+
+{% block content %}
+    <section>
+        <p>Available doctors</p>
+        <div>
+           <form method="get">
+            <input type="search" name="q" placeholder="Search doctor">
+
+            <select name="sort">
+                <option value="">Sort by</option>
+                <option value="name">A-Z</option>
+                <option value="department">Department</option>
+                <option value="experience">Experience</option>
+            </select>
+
+            <button type="submit">Search</button>
+            </form>
+        </div>
+    </section>
+
+    <section>
+        <h2>Live Queue Status</h2>
+        <p><strong>Current token:</strong></p>
+        <p><strong>Current patient:</strong></p>
+        <p><strong>Patients remaining:</strong></p>
+
+        <div>
+            <button type="button">Call next token</button>
+            <button type="button">Mark completed</button>
+        </div>
+    </section>
+    {% endblock %}

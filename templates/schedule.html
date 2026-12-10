@@ -1,0 +1,80 @@
+{% extends 'base.html' %}
+
+{% block title %}Doctor Schedule{% endblock %}
+
+{% block header_actions %}
+    <div>
+        <a href="{% url 'staff' %}">Back to Dashboard</a>
+        <a href="{% url 'login' %}">Logout</a>
+    </div>
+{% endblock %}
+
+{% block content %}
+    <section>
+        <h1>Manage doctor schedule</h1>
+        
+        <form>
+            <div>
+                <label for="doctor">Select Doctor:</label>
+                <select id="doctor" name="doctor" required>
+                    <option value="">choose doctor</option>
+                </select>
+            </div>
+
+            <div>
+                <label for="date">Date:</label>
+                <input type="date" id="date" name="date" required>
+            </div>
+
+            <div>
+                <label for="start_time">starting time:</label>
+                <input type="time" id="start_time" name="start_time" required>
+            </div>
+
+            <div>
+                <label for="end_time">ending time:</label>
+                <input type="time" id="end_time" name="end_time" required>
+            </div>
+
+            <div>
+                <label for="max_patients">maximum patients foor today</label>
+                <input type="number" id="max_patients" name="max_patients" min="1" required>
+            </div>
+
+            <div>
+                <label for="status">Status:</label>
+                <select id="status" name="status" required>
+                    <option value="available">Available</option>
+                    <option value="unavailable">Unavailable</option>
+                </select>
+            </div>
+
+            <div>
+                <button type="submit">Save</button>
+            </div>
+        </form>
+    </section>
+
+    <hr>
+
+    <section>
+        <h2>Doctor schedules</h2>
+        <table border="1">
+            <thead>
+                <tr>
+                    <th>Doctor</th>
+                    <th>Department</th>
+                    <th>Date</th>
+                    <th>Time</th>
+                    <th>no. of Patients</th>
+                    <th>Status</th>
+                </tr>
+            </thead>
+            <tbody>
+                <tr>
+                    <td colspan="6">No schedules added</td>
+                </tr>
+            </tbody>
+        </table>
+    </section>
+{% endblock %}
