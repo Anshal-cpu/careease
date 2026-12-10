@@ -8,7 +8,7 @@
         <a href="{% url 'schedule' %}">Add schedules</a>
         <a href="{% url 'patientview' %}">Patients</a>
         <a href="{% url 'livetoken_manage' %}">Manage live token for a doctor</a>
-        <a href="{% url 'login' %}">Logout</a>
+        <a href="{% url 'index' %}">Logout</a>
     </div>
 {% endblock %}
 
@@ -46,15 +46,30 @@
     <hr>
 
     <section>
+        <h2>Book an appoinment for a patient</h2>
+        <form>
+            <div>
+                 <a href="{% url 'walkin_booking' %}"><button type="button">Book an appoinment</button></a>
+            </div>
+        </form>
+    </section>
+    <hr>
+    <section>
         <h2>Send a request to access admin privileges</h2>
-        <div>
-            <label for="reason">Reason:</label><br>
-            <textarea id="reason" name="reason" rows="3" cols="30" required></textarea>
-        </div>
+        <form>
+        
+            <div>
+          
+                <label for="reason">Reason:</label><br>
+          
+                <textarea id="reason" name="reason" rows="3" cols="30" required></textarea>
+        
+            </div>
 
-        <div>
-            <button type="submit">Submit Request</button>
-        </div>
+            <div>
+                <button type="submit">Submit Request</button>
+           </div>
+        </form>
     </section>
 <!--admin section-->
 
@@ -63,6 +78,8 @@
         <div>
             <a href="{% url 'manage_doctors'%}"><button type="button">Add New Doctor</button></a>
             <a href="{% url 'manage_departments' %}"><button type="button">Manage Departments</button></a>
+            <a href="{% url 'manage_staff' %}"><button type="button">Manage staffs</button></a>
+        </div>
         </div>
     </section>
 
@@ -77,6 +94,11 @@
             </div>
 
             <div>
+                <label for="about">About policy:</label>
+                <input type="text" id="about" name="about" required>
+            </div>
+
+            <div>
                 <label for="policypdf">select a pdf:</label>
                 <input type="file" id="policypdf" name="policypdf"  required>
             </div>
@@ -84,6 +106,11 @@
             <div>
                 <button type="submit">Upload</button>
             </div>
+
+            <div>
+                <br>
+                <a href = "{% url 'manage_policies' %}">View  previously uploaded policies</a>
+            <div>
         </form>
     </section>
 
@@ -101,7 +128,7 @@
             </thead>
             <tbody>
                 <tr>
-                    <td colspan="4">No pending requests</td>
+                    <td colspan="3">No pending requests</td>
                 </tr>
             </tbody>
         </table>
@@ -121,7 +148,7 @@
             </thead>
             <tbody>
                 <tr>
-                    <td colspan="5">No pending requests</td>
+                    <td colspan="4">No pending requests</td>
                 </tr>
             </tbody>
         </table>

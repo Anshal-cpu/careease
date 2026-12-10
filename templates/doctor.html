@@ -7,7 +7,7 @@
         <a href="{% url 'doctor_patient' %}">My Patients</a>
         <a href="{% url 'doctor_leave' %}">Apply for Leave/Shift change</a>
         <a href="{% url 'doctor_profile' %}">Profile</a>
-        <a href="{% url 'login' %}">Logout</a>
+        <a href="{% url 'index' %}">Logout</a>
     </div>
 {% endblock %}
 
@@ -32,7 +32,25 @@
     </section>
 
     <hr>
+    <section>
+        <div>
+            <h2>Current Patient Details</h2>
+            <p>Name:</p>
+            <p>Notes by patient:</p>
+            <span>View History:</span>
+            <a href="{% url 'patient_history' %}">
+            <button type="button">check</button>
+            </a>
+        </div>
+        <div>
+            <label for="feedback">Feedback:</label><br>
+            <textarea id="feedback" name="feedback" rows="3" cols="30" required></textarea>
+        </div>
 
+        <div>
+            <button type="submit">submit feedback</button>
+        </div>
+    <hr>
     <section>
         <h2>Patients Booked For Today</h2>
         <table border="1">

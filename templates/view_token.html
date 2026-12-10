@@ -1,0 +1,30 @@
+{% extends 'base.html' %}
+
+{% block title %}Live Token Status{% endblock %}
+
+{% block header_actions %}
+    <div>
+        <a href="{% url 'patient' %}">Back to Dashboard</a>
+        <a href="{% url 'login' %}">Logout</a>
+    </div>
+{% endblock %}
+
+{% block content %}
+    <section>
+        <h1>Appointment</h1>
+        <p><strong>Doctor:</strong></p>
+        <p><strong>Department:</strong></p>
+        <p><strong>Date:</strong></p>
+        <p><strong>Estimated Appointment Time:</strong></p>
+    </section>
+
+    <hr>
+
+    <section>
+        <h2>Live Queue Status</h2>
+        <p><strong>Your Token Number:</strong></p>
+        <p><strong>Current Token Serving:</strong></p>
+        <p><strong>Patients Ahead of You:</strong></p>
+        <p><strong>Estimated Wait Time:</strong></p>
+    </section>
+{% endblock %}

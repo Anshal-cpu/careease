@@ -1,7 +1,7 @@
 from django.urls import path, include
 from . import views
 urlpatterns = [
-    path('', views.index ),
+    path('', views.index,name='index' ),
     path('about/', views.about,name='about'),
     path('login/', views.login,name ='login'),
     path('contact/', views.contact,name ='contact'),
@@ -25,6 +25,13 @@ urlpatterns = [
     path('profile_update_p/',views.profile_update_p,name='profile_update_p'),
     path('reset_pass/',views.reset_pass,name='reset_pass'),
     path('profile_update_d/',views.profile_update_d,name='profile_update_d'),
+    path('doctor_details/',views.doctor_details,name='doctor_details'),
+    path('patient_history/',views.patient_history,name='patient_history'),
+    path('manage_policies/',views.manage_policies,name='manage_policies'),
+    path('manage_staff/',views.manage_staff,name='manage_staff'),
+    path('walkin_booking/',views.walkin_booking,name='walkin_booking'),
+    path('view_token/',views.view_token,name='view_token'),
+    path('reschedule/',views.reschedule,name='reschedule'),
         
 ]
 

@@ -73,3 +73,24 @@ def reset_pass(request):
 
 def profile_update_d(request):
     return render(request, 'profile_update_d.html')
+
+def doctor_details(request):
+    return render(request, 'doctor_details.html')
+
+def patient_history(request):
+    return render(request, 'patient_history.html')
+
+def manage_policies(request):
+    return render(request, 'manage_policies.html')
+
+def manage_staff(request):
+    return render(request, 'manage_staff.html')
+
+def walkin_booking(request):
+    return render(request, 'walkin_booking.html')
+
+def view_token(request):
+    return render(request, 'view_token.html')
+
+def reschedule(request):
+    return render(request, 'reschedule.html')

@@ -1,0 +1,43 @@
+{% extends 'base.html' %}
+
+{% block title %}Patient History{% endblock %}
+
+{% block header_actions %}
+    <div>
+        <a href="{% url 'doctor_patient' %}">My Patients</a>
+        <a href="{% url 'doctor' %}">Back to Dashboard</a>
+        <a href="{% url 'login' %}">Logout</a>
+    </div>
+{% endblock %}
+
+{% block content %}
+    <section>
+        <h1>Patient Details and history</h1>
+        <p><strong>Full Name:</strong></p>
+        <p><strong>Phone Number:</strong></p>
+        <p><strong>Email:</strong></p>
+    </section>
+
+    <hr>
+
+    <section>
+        <h2>Past Appointments</h2>
+        <table border="1">
+            <thead>
+                <tr>
+                    <th>Date</th>
+                    <th>Department</th>
+                    <th>Doctor</th>
+                    <th>Symptoms</th>
+                    <th>Doctor feedback</th>
+                    <th>Status</th>
+                </tr>
+            </thead>
+            <tbody>
+                <tr>
+                    <td colspan="5">no previous appointments found.</td>
+                </tr>
+            </tbody>
+        </table>
+    </section>
+{% endblock %}

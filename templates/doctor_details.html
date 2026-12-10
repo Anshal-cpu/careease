@@ -1,0 +1,31 @@
+{% extends 'base.html' %}
+
+{% block title %}Doctor Details{% endblock %}
+
+{% block header_actions %}
+    <div>
+        <a href="{% url 'doctorview' %}">Back to Doctors</a>
+        <a href="{% url 'patient' %}">Dashboard</a>
+        <a href="{% url 'login' %}">Logout</a>
+    </div>
+{% endblock %}
+
+{% block content %}
+    <section>
+        <h1>Doctor Details</h1>
+        <p><strong>Name:</strong></p>
+        <p><strong>Department:</strong></p>
+        <p><strong>Qualification:</strong></p>
+        <p><strong>Experience:</strong></p>
+        <p><strong>Consultation Fee:</strong></p>
+        <p><strong>Available Day and Shift:</strong></p>
+        <p><strong>About:</strong></p>
+
+        <div>
+            <a href="{% url 'booking' %}">
+                <button type="button">Book Appointment</button>
+                <!--we havwe to cahnge the roles for the booking according as patient or staff-->
+            </a>
+        </div>
+    </section>
+{% endblock %}

@@ -12,7 +12,7 @@
 {% block content %}
     <section>
         <h1>Book an Appointment</h1>
-        <p>Choose your department, doctor, date, and preferred time slot.</p>
+        <p>Choose your department, doctor and appoinment date</p>
 
         <form>
             <div>
@@ -30,12 +30,19 @@
             <div>
                 <label for="doctor">Available Doctors:</label>
                 <select id="doctor" name="doctor" required>
-                    <option value="">Choose_Doctor</option>
+                    <option value="">Choose Doctor</option>
                 </select>
             </div>
 
             <div>
-             <!--for the date and time-->
+                <label for="date">Appointment Date:</label>
+                <input type="date" id="date" name="date" required>
+            </div>
+
+            <div>
+                <p><strong>Doctor's Timing:</strong></p>
+                <p><strong>Next Available Token:</strong></p>
+                <!--we should calculate the time and token number in the backend-->
             </div>
 
             <div>

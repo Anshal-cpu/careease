@@ -7,6 +7,7 @@
         <a href="{% url 'doctorview' %}">Doctors</a>
         <a href="{% url 'department' %}">Departments</a>
         <a href="{% url 'patient_profile' %}">Profile</a>
+        <a href="{% url 'index' %}">Logout</a>
     </div>
 {% endblock %}
 
@@ -28,5 +29,32 @@
             <button type="button">Chat</button>
         </a>
     </section>
+    <hr>
+    <section>
+        <h2>Upcoming appointments</h2>
+        <table border="1">
+            <thead>
+                <tr>
+                    <th>Doctor</th>
+                    <th>Department</th>
+                    <th>Date</th>
+                    <th>Token Number</th>
+                    <th>Action</th>
+                </tr>
+            </thead>
+            <tbody>
+                <tr>
+                    <td colspan="4">No appointments done</td>
+                    <td>
+                        <a href="{% url 'view_token' %}"><button type="button">View Token</button></a>
+                        <a href="{% url 'reschedule' %}"><button type="button">Reschedule</button></a>
+                        <button type="button">Cancel</button>
+                    </td>
+                </tr>
+            </tbody>
+        </table>
+    </section>
+    <hr>
+    <section>
 
 {% endblock %}

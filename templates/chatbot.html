@@ -1,7 +1,32 @@
-{% extends "base.html" %}
-{% block title %}chatbot {% endblock%}
+{% extends 'base.html' %}
 
-{%block content%}
-<h1>LLM Interface</h1>
+{% block title %}AI Assistant{% endblock %}
 
-{%endblock%}
+{% block header_actions %}
+    <div>
+        <a href="{% url 'patient' %}">Back to Dashboard</a>
+        <a href="{% url 'booking' %}">Book Appointment</a>
+        <a href="{% url 'login' %}">Logout</a>
+    </div>
+{% endblock %}
+
+{% block content %}
+<section>
+    <h1> CAREEASE AI Assistant </h1>
+
+    <p><strong>Ask about ypur queries and enqueries to our ai assitant</strong></p>
+</section>
+
+<section>
+    <h2>Conversation</h2>
+    <form>
+        <div>
+            <p>CHATBOT: How can i help you today?</p>
+            <label for="message">your question:</lable>
+            <input type="text" id="message" name="message" placeholder="type here">
+            <button type="submit">Submit </button>
+        </div>
+    </form>
+</section>
+
+{% endblock %}

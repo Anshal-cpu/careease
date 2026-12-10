@@ -1,0 +1,66 @@
+{% extends 'base.html' %}
+
+{% block title %}Walkin Booking{% endblock %}
+
+{% block header_actions %}
+    <div>
+        <a href="{% url 'staff' %}">Back to Dashboard</a>
+        <a href="{% url 'login' %}">Logout</a>
+    </div>
+{% endblock %}
+
+{% block content %}
+    <section>
+        <h1>WalkIn Appointment Booking</h1>
+        <p>Book a token for a walkin patient</p>
+
+        <form>
+            <div>
+                <label for="username">Username:</label>
+                <input type="text" id="username" name="existing_username" placeholder="">
+            </div>
+
+            <div>
+                <label for="patient_name">Patient full name if new patient:</label>
+                <input type="text" id="patient_name" name="patient_name">
+            </div>
+
+            <div>
+                <label for="phone">Phone Number:</label>
+                <input type="tel" id="phone" name="phone" required>
+            </div>
+
+            <div>
+                <label for="department">Department:</label>
+                <select id="department" name="department" required>
+                    <option value="">Choose Department</option>
+                    <option value="cardiology">Cardiology</option>
+                    <option value="neurology">Neurology</option>
+                    <option value="orthopedics">Orthopedics</option>
+                    <option value="general">General Medicine</option>
+                </select>
+            </div>
+
+            <div>
+                <label for="doctor">Doctor:</label>
+                <select id="doctor" name="doctor" required>
+                    <option value="">Choose Doctor</option>
+                </select>
+            </div>
+
+            <div>
+                <label for="date">Date:</label>
+                <input type="date" id="date" name="date" required>
+            </div>
+
+            <div>
+                <label for="reason">Symptoms / Notes:</label><br>
+                <textarea id="reason" name="reason" rows="2" cols="30"></textarea>
+            </div>
+
+            <div>
+                <button type="submit">Book</button>
+            </div>
+        </form>
+    </section>
+{% endblock %}
